@@ -1,12 +1,12 @@
 :root {
-    --bg-color: #e6f4ff;         /* Светлый небесно-голубой фон */
-    --blue: #0284c7;             /* Основной насыщенный голубой */
-    --blue-light: #38bdf8;       /* Яркий голубой для градиентов и теней */
-    --blue-dark: #0369a1;        /* Тёмно-голубой для пиксельных рамок */
-    --pink-accent: #ec4899;      /* Сочный розовый акцент */
-    --text-main: #0f172a;        /* Контрастный тёмно-синий текст */
-    --text-muted: #334155;       /* Второстепенный текст */
-    --window-bg: rgba(255, 255, 255, 0.9);
+    --bg-color: #e6f4ff;
+    --blue: #0284c7;
+    --blue-light: #38bdf8;
+    --blue-dark: #0369a1;
+    --pink-accent: #ec4899;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --window-bg: rgba(255, 255, 255, 0.92);
 }
 
 * {
@@ -22,7 +22,6 @@ body {
     font-size: 22px;
     line-height: 1.5;
     overflow-x: hidden;
-    /* Светлая голубая пиксельная сетка */
     background-image: 
         linear-gradient(rgba(2, 132, 199, 0.12) 1px, transparent 1px),
         linear-gradient(90deg, rgba(2, 132, 199, 0.12) 1px, transparent 1px);
@@ -47,7 +46,6 @@ body {
     padding: 20px;
 }
 
-/* Пиксельные окна в светлой теме */
 .pixel-box {
     background: var(--window-bg);
     border: 4px solid var(--blue);
@@ -65,7 +63,7 @@ body {
     background: linear-gradient(90deg, var(--blue), var(--blue-light));
     color: #ffffff;
     font-family: 'Press Start 2P', cursive;
-    font-size: 12px;
+    font-size: 11px;
     padding: 8px 12px;
     display: flex;
     justify-content: space-between;
@@ -90,7 +88,6 @@ body {
     padding: 30px;
 }
 
-/* Навигация */
 header {
     display: flex;
     justify-content: space-between;
@@ -102,7 +99,7 @@ header {
 
 .logo {
     font-family: 'Press Start 2P', cursive;
-    font-size: 20px;
+    font-size: 18px;
     color: var(--blue-dark);
     text-shadow: 3px 3px 0px #bae6fd;
     text-decoration: none;
@@ -113,7 +110,7 @@ nav a {
     font-size: 12px;
     color: var(--blue-dark);
     text-decoration: none;
-    margin-left: 20px;
+    margin-left: 18px;
     transition: color 0.2s;
 }
 
@@ -121,10 +118,19 @@ nav a:hover {
     color: var(--pink-accent);
 }
 
-/* Заголовки и текст */
+.status-badge {
+    display: inline-block;
+    background: #e0f2fe;
+    border: 2px solid var(--blue);
+    color: var(--blue-dark);
+    font-size: 18px;
+    padding: 2px 10px;
+    margin-bottom: 16px;
+}
+
 h1 {
     font-family: 'Press Start 2P', cursive;
-    font-size: clamp(22px, 4vw, 38px);
+    font-size: clamp(20px, 3.6vw, 34px);
     line-height: 1.4;
     color: var(--text-main);
     text-shadow: 3px 3px 0px #bae6fd;
@@ -133,15 +139,15 @@ h1 {
 
 h2 {
     font-family: 'Press Start 2P', cursive;
-    font-size: 18px;
+    font-size: 17px;
     color: var(--blue-dark);
     text-shadow: 2px 2px 0px #e0f2fe;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .hero-desc {
     margin-bottom: 25px;
-    font-size: 26px;
+    font-size: 25px;
     color: var(--text-muted);
 }
 
@@ -150,12 +156,26 @@ h2 {
     color: var(--text-muted);
 }
 
-/* Пиксельные кнопки */
+.inline-code {
+    background: #e0f2fe;
+    color: var(--blue-dark);
+    padding: 0 6px;
+    border: 1px solid var(--blue-light);
+    font-family: 'VT323', monospace;
+    font-weight: bold;
+}
+
+.hero-actions, .cli-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
 .pixel-btn {
     display: inline-block;
     font-family: 'Press Start 2P', cursive;
-    font-size: 14px;
-    padding: 15px 25px;
+    font-size: 12px;
+    padding: 14px 22px;
     background: var(--blue-light);
     color: #ffffff;
     border: none;
@@ -169,12 +189,17 @@ h2 {
     transition: transform 0.1s, background 0.15s;
 }
 
+.pixel-btn.secondary {
+    background: #ffffff;
+    color: var(--blue-dark);
+    text-shadow: none;
+    border: 2px solid var(--blue);
+    box-shadow: 4px 4px 0px var(--blue-light);
+}
+
 .pixel-btn:hover {
     background: var(--blue);
-    box-shadow: 
-        inset -4px -4px 0px var(--blue-dark),
-        inset 4px 4px 0px var(--blue-light),
-        4px 4px 0px var(--pink-accent);
+    color: #ffffff;
 }
 
 .pixel-btn:active {
@@ -182,15 +207,15 @@ h2 {
     box-shadow: 1px 1px 0px var(--pink-accent);
 }
 
-/* Интерактивный тестер */
+/* IDE тестер */
 .tester-controls {
     display: flex;
-    gap: 20px;
-    margin-bottom: 20px;
+    gap: 16px;
+    margin-bottom: 16px;
     flex-wrap: wrap;
     align-items: center;
     background: #f0f9ff;
-    padding: 15px;
+    padding: 12px 15px;
     border: 2px dashed var(--blue);
 }
 
@@ -206,8 +231,8 @@ input[type="range"] {
 }
 
 .color-btn {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border: 2px solid var(--text-main);
     cursor: pointer;
     transition: transform 0.1s;
@@ -217,18 +242,57 @@ input[type="range"] {
     transform: scale(1.15);
 }
 
-#type-playground {
-    width: 100%;
-    min-height: 140px;
+.snippet-btns {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.mini-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 6px 10px;
+    background: #ffffff;
+    color: var(--blue-dark);
+    border: 2px solid var(--blue);
+    cursor: pointer;
+}
+
+.mini-btn:hover {
+    background: var(--blue);
+    color: #ffffff;
+}
+
+.editor-wrapper {
+    display: flex;
     background: #f8fafc;
     border: 2px solid var(--blue);
+}
+
+.line-numbers {
+    background: #e0f2fe;
+    color: var(--blue-dark);
+    padding: 20px 12px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 22px;
+    line-height: 1.6;
+    text-align: right;
+    user-select: none;
+    border-right: 2px solid var(--blue-light);
+}
+
+#type-playground {
+    width: 100%;
+    min-height: 170px;
+    background: transparent;
+    border: none;
     color: var(--blue);
     font-family: 'Press Start 2P', cursive;
-    font-size: 28px;
+    font-size: 22px;
     padding: 20px;
     outline: none;
     resize: vertical;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 /* Сетка шрифтов */
@@ -242,6 +306,9 @@ input[type="range"] {
     border: 2px solid var(--blue-light);
     padding: 20px;
     background: #f0f9ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     transition: transform 0.2s, background 0.2s, border-color 0.2s;
 }
 
@@ -253,7 +320,7 @@ input[type="range"] {
 
 .font-sample {
     font-family: 'Press Start 2P', cursive;
-    font-size: 24px;
+    font-size: 20px;
     color: var(--blue-dark);
     margin: 15px 0;
     word-break: break-word;
@@ -263,14 +330,50 @@ input[type="range"] {
     color: var(--pink-accent);
 }
 
+.glyph-preview {
+    margin-top: 15px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px dashed var(--blue);
+    color: var(--blue-dark);
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
 .tag {
     display: inline-block;
+    align-self: flex-start;
     background: var(--blue);
     color: #ffffff;
     padding: 2px 8px;
     font-size: 16px;
     font-weight: bold;
-    margin-bottom: 10px;
+}
+
+/* Блок терминала */
+.terminal-box {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 20px;
+    border: 3px solid var(--blue-dark);
+    margin-bottom: 20px;
+    font-size: 22px;
+    overflow-x: auto;
+}
+
+.terminal-line {
+    margin-bottom: 6px;
+    white-space: nowrap;
+}
+
+.terminal-line .prompt {
+    color: var(--pink-accent);
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.terminal-line .comment {
+    color: #64748b;
 }
 
 footer {

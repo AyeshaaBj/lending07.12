@@ -210,13 +210,20 @@ h2 {
 /* IDE тестер */
 .tester-controls {
     display: flex;
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: 20px;
+    margin-bottom: 18px;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     background: #f0f9ff;
-    padding: 12px 15px;
+    padding: 14px 18px;
     border: 2px dashed var(--blue);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .tester-controls label {
@@ -243,52 +250,49 @@ input[type="range"] {
 }
 
 .snippet-btns {
-    margin-left: auto;
     display: flex;
-    gap: 8px;
+    gap: 10px;
 }
 
 .mini-btn {
     font-family: 'Press Start 2P', cursive;
-    font-size: 10px;
-    padding: 6px 10px;
+    font-size: 11px;
+    padding: 10px 14px;
     background: #ffffff;
     color: var(--blue-dark);
     border: 2px solid var(--blue);
+    box-shadow: 3px 3px 0px var(--blue-light);
     cursor: pointer;
+    transition: all 0.1s ease;
 }
 
 .mini-btn:hover {
+    background: #e0f2fe;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--blue);
+}
+
+.mini-btn.active {
     background: var(--blue);
     color: #ffffff;
+    border-color: var(--blue-dark);
+    box-shadow: 3px 3px 0px var(--pink-accent);
 }
 
-.editor-wrapper {
-    display: flex;
-    background: #f8fafc;
-    border: 2px solid var(--blue);
-}
-
-.line-numbers {
-    background: #e0f2fe;
-    color: var(--blue-dark);
-    padding: 20px 12px;
-    font-family: 'Press Start 2P', cursive;
-    font-size: 22px;
-    line-height: 1.6;
-    text-align: right;
-    user-select: none;
-    border-right: 2px solid var(--blue-light);
+.mini-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--blue);
 }
 
 #type-playground {
     width: 100%;
     min-height: 170px;
-    background: transparent;
-    border: none;
+    background: #f8fafc;
+    border: 3px solid var(--blue);
+    box-shadow: inset 3px 3px 0px rgba(2, 132, 199, 0.1);
     color: var(--blue);
     font-family: 'Press Start 2P', cursive;
-    font-size: 22px;
+    font-size: 20px;
     padding: 20px;
     outline: none;
     resize: vertical;

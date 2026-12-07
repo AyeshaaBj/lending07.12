@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIXEL TYPE // Студия пиксельной типографики</title>
+    <!-- Пиксельные шрифты с поддержкой кириллицы -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Анимированный фон (Каомодзи + Звёздочки за мышкой) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <a href="#" class="logo">★ PIXEL_TYPE</a>
+            <nav>
+                <a href="#tester">ПЕРО</a>
+                <a href="#catalog">ШРИФТЫ</a>
+                <a href="#about">О НАС</a>
+            </nav>
+        </header>
+
+        <!-- Главный экран (Hero) -->
+        <section class="pixel-box">
+            <div class="window-header">
+                <span>WELCOME.EXE</span>
+                <div class="window-controls">
+                    <span>_</span><span>□</span><span>X</span>
+                </div>
+            </div>
+            <div class="window-content">
+                <h1>ТИПОГРАФИКА ЭПОХИ 8-БИТ И ГРЁЗ</h1>
+                <p class="hero-desc">
+                    Мы создаём акцидентные пиксельные шрифты, кастомный леттеринг и глифы для игр, интерфейсов и смелых брендов. Поводи мышкой по экрану, чтобы рассыпать звёзды!
+                </p>
+                <a href="#tester" class="pixel-btn">ПОПРОБОВАТЬ ШРИФТ ➔</a>
+            </div>
+        </section>
+
+        <!-- Интерактивная песочница шрифтов -->
+        <section id="tester" class="pixel-box">
+            <div class="window-header">
+                <span>TYPE_TESTER_v1.0.BAT</span>
+                <div class="window-controls">
+                    <span>_</span><span>□</span><span>X</span>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>ИНТЕРАКТИВНЫЙ ТЕСТЕР</h2>
+                <p class="section-desc">Кликни в поле ниже и напиши любой текст, чтобы проверить кернинг и форму пикселей:</p>
+                
+                <div class="tester-controls">
+                    <label>Размер: <span id="size-val">28</span>px</label>
+                    <input type="range" id="font-size-slider" min="14" max="54" value="28">
+                    
+                    <label>Цвет текста:</label>
+                    <button class="color-btn" data-color="#0284c7" style="background: #0284c7;" title="Ярко-синий"></button>
+                    <button class="color-btn" data-color="#0f172a" style="background: #0f172a;" title="Глубокий тёмно-синий"></button>
+                    <button class="color-btn" data-color="#ec4899" style="background: #ec4899;" title="Розовый акцент"></button>
+                    <button class="color-btn" data-color="#0d9488" style="background: #0d9488;" title="Бирюзовый"></button>
+                </div>
+
+                <textarea id="type-playground" spellcheck="false">ПРИВЕТ, МИР! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
+ПИКСЕЛЬНАЯ МАГИЯ 2026</textarea>
+            </div>
+        </section>
+
+        <!-- Каталог шрифтов -->
+        <section id="catalog" class="pixel-box">
+            <div class="window-header">
+                <span>FONTS_ARCHIVE.ZIP</span>
+                <div class="window-controls">
+                    <span>_</span><span>□</span><span>X</span>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>КОЛЛЕКЦИЯ ГАРНИТУР</h2>
+                <div class="font-grid">
+                    <div class="font-card">
+                        <span class="tag">BITMAP / 8PX</span>
+                        <div class="font-sample">KAWAII SANS</div>
+                        <p>Мягкий пиксельный гротеск со скруглёнными углами для диалоговых окон и визуальных новелл.</p>
+                    </div>
+                    <div class="font-card">
+                        <span class="tag">DISPLAY / 16PX</span>
+                        <div class="font-sample accent-text">CYBER GOTHIC</div>
+                        <p>Агрессивная антиква с острыми засечками для заголовков, обложек альбомов и постеров.</p>
+                    </div>
+                    <div class="font-card">
+                        <span class="tag">MONO / 12PX</span>
+                        <div class="font-sample">VAPOR CODE</div>
+                        <p>Моноширинный шрифт с идеальной сеткой для интерфейсов, титров и ретро-терминалов.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- О студии -->
+        <section id="about" class="pixel-box">
+            <div class="window-header">
+                <span>README.TXT</span>
+                <div class="window-controls">
+                    <span>_</span><span>□</span><span>X</span>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>О МАСТЕРСКОЙ</h2>
+                <p class="section-desc">
+                    Каждый глиф отрисовывается вручную по пиксельной сетке с учётом оптической компенсации. Мы верим, что ограничение в 8 или 16 пикселей по высоте рождает самую выразительную геометрию.
+                </p>
+                <button id="order-btn" class="pixel-btn">ЗАКАЗАТЬ ШРИФТ</button>
+            </div>
+        </section>
+
+        <footer>
+            Сделано с любовью к пикселям (★^O^★) © 2026 PIXEL_TYPE STUDIO
+        </footer>
+    </div>
+
+    <!-- Подключаем скрипты -->
+    <script src="script.js"></script>
+</body>
+</html>

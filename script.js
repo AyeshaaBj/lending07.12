@@ -1,17 +1,42 @@
 /* =========================================
-   1. ЛОГИКА ИНТЕРАКТИВНОГО ТЕСТЕРА ШРИФТОВ
+   1. ЛОГИКА ИНТЕРАКТИВНОГО IDE-ТЕСТЕРА
    ========================================= */
 const slider = document.getElementById('font-size-slider');
 const sizeVal = document.getElementById('size-val');
 const playground = document.getElementById('type-playground');
+const lineNumbers = document.getElementById('line-numbers');
 const colorButtons = document.querySelectorAll('.color-btn');
+const snippetButtons = document.querySelectorAll('.mini-btn');
+const copyBtn = document.getElementById('copy-btn');
 const orderBtn = document.getElementById('order-btn');
+
+const codeSnippets = {
+    js: `const renderMagic = (mood) => {\n  if (mood !== "bored" && 100 === 100) {\n    return "ПРИВЕТ, МИР! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧";\n  }\n};`,
+    py: `def deploy_pixels(stars: int = 42):\n    # Проверка читаемости 0O1lI\n    if stars >= 10:\n        print("SYSTEM_READY <(^_^)>")`,
+    ascii: `  /\\_/\\   [PIXEL_TYPE.DEV]\n ( o.o )  01001001 01010100\n  > ^ <   STATUS: 200 OK!`
+};
+
+function updateLineNumbers() {
+    if (!playground || !lineNumbers) return;
+    const lines = playground.value.split('\n').length;
+    let html = '';
+    for (let i = 1; i <= Math.max(lines, 5); i++) {
+        html += (i < 10 ? '0' + i : i) + '<br>';
+    }
+    lineNumbers.innerHTML = html;
+}
+
+if (playground) {
+    playground.addEventListener('input', updateLineNumbers);
+    updateLineNumbers();
+}
 
 if (slider) {
     slider.addEventListener('input', (e) => {
         const val = e.target.value;
         sizeVal.textContent = val;
         playground.style.fontSize = val + 'px';
+        lineNumbers.style.fontSize = val + 'px';
     });
 }
 
@@ -21,9 +46,32 @@ colorButtons.forEach((btn) => {
     });
 });
 
+snippetButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        if (codeSnippets[lang]) {
+            playground.value = codeSnippets[lang];
+            updateLineNumbers();
+        }
+    });
+});
+
+if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+        const textToCopy = "npm install @pixel-type/syntax-8bit";
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const oldText = copyBtn.textContent;
+            copyBtn.textContent = "СКОПИРОВАНО! ✓";
+            setTimeout(() => {
+                copyBtn.textContent = oldText;
+            }, 2000);
+        });
+    });
+}
+
 if (orderBtn) {
     orderBtn.addEventListener('click', () => {
-        alert('Заявка отправлена! (◕‿◕)♡ Мы свяжемся с вами в ближайшее время.');
+        alert('Issue #2026 создан! (◕‿◕)♡ Свяжемся с вами в репозитории или по почте.');
     });
 }
 
@@ -41,12 +89,13 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
+// Микс милых и айтишных каомодзи для фона
 const kaomojis = [
-    '(◕‿◕)', '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧', '★~(◡﹏◕✿)', '(づ｡◕‿‿◕｡)づ',
-    '(☆▽☆)', 'ʕ•ᴥ•ʔ', '(^人^)', '(✿◠‿◠)', '(* ^ ω ^)', '(≧◡≦) ♡'
+    '(◕‿◕)', '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧', '<(^_^)>', '[0_0]',
+    '{ •_• }', 'ʕ•ᴥ•ʔ', '// TODO: ♥', '0x1F4BB',
+    '★~(◡﹏◕✿)', '(☆▽☆)', 'sudo ♥', '200 OK'
 ];
 
-// Контрастная палитра для светлой темы (насыщенные голубые + розовый акцент)
 const palette = [
     '#0284c7', '#0ea5e9', '#0369a1', '#06b6d4', '#38bdf8', '#ec4899'
 ];
@@ -183,7 +232,6 @@ let stars = [];
 let lastSpawn = 0;
 window.addEventListener('mousemove', (e) => {
     const now = Date.now();
-    // Частота уменьшена вдвое: спавн раз в 35 мс и по 1 звёздочке
     if (now - lastSpawn > 35) {
         stars.push(new PixelStar(e.clientX, e.clientY));
         lastSpawn = now;

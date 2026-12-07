@@ -210,11 +210,10 @@ h2 {
 /* IDE тестер */
 .tester-controls {
     display: flex;
-    gap: 20px;
+    gap: 28px;
     margin-bottom: 18px;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     background: #f0f9ff;
     padding: 14px 18px;
     border: 2px dashed var(--blue);
@@ -223,7 +222,7 @@ h2 {
 .control-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .tester-controls label {
@@ -247,41 +246,6 @@ input[type="range"] {
 
 .color-btn:hover {
     transform: scale(1.15);
-}
-
-.snippet-btns {
-    display: flex;
-    gap: 10px;
-}
-
-.mini-btn {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 11px;
-    padding: 10px 14px;
-    background: #ffffff;
-    color: var(--blue-dark);
-    border: 2px solid var(--blue);
-    box-shadow: 3px 3px 0px var(--blue-light);
-    cursor: pointer;
-    transition: all 0.1s ease;
-}
-
-.mini-btn:hover {
-    background: #e0f2fe;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px var(--blue);
-}
-
-.mini-btn.active {
-    background: var(--blue);
-    color: #ffffff;
-    border-color: var(--blue-dark);
-    box-shadow: 3px 3px 0px var(--pink-accent);
-}
-
-.mini-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0px var(--blue);
 }
 
 #type-playground {

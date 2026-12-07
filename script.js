@@ -5,15 +5,8 @@ const slider = document.getElementById('font-size-slider');
 const sizeVal = document.getElementById('size-val');
 const playground = document.getElementById('type-playground');
 const colorButtons = document.querySelectorAll('.color-btn');
-const snippetButtons = document.querySelectorAll('.mini-btn');
 const copyBtn = document.getElementById('copy-btn');
 const orderBtn = document.getElementById('order-btn');
-
-const codeSnippets = {
-    js: `const renderMagic = (mood) => {\n  if (mood !== "bored" && 100 === 100) {\n    return "ПРИВЕТ, МИР! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧";\n  }\n};`,
-    py: `def deploy_pixels(stars: int = 42):\n    # Проверка читаемости 0O1lI\n    if stars >= 10:\n        print("SYSTEM_READY <(^_^)>")`,
-    ascii: `  /\\_/\\   [PIXEL_TYPE.DEV]\n ( o.o )  01001001 01010100\n  > ^ <   STATUS: 200 OK!`
-};
 
 if (slider) {
     slider.addEventListener('input', (e) => {
@@ -26,18 +19,6 @@ if (slider) {
 colorButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
         playground.style.color = btn.dataset.color;
-    });
-});
-
-snippetButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-        snippetButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        
-        const lang = btn.dataset.lang;
-        if (codeSnippets[lang]) {
-            playground.value = codeSnippets[lang];
-        }
     });
 });
 

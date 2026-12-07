@@ -4,7 +4,6 @@
 const slider = document.getElementById('font-size-slider');
 const sizeVal = document.getElementById('size-val');
 const playground = document.getElementById('type-playground');
-const lineNumbers = document.getElementById('line-numbers');
 const colorButtons = document.querySelectorAll('.color-btn');
 const snippetButtons = document.querySelectorAll('.mini-btn');
 const copyBtn = document.getElementById('copy-btn');
@@ -16,27 +15,11 @@ const codeSnippets = {
     ascii: `  /\\_/\\   [PIXEL_TYPE.DEV]\n ( o.o )  01001001 01010100\n  > ^ <   STATUS: 200 OK!`
 };
 
-function updateLineNumbers() {
-    if (!playground || !lineNumbers) return;
-    const lines = playground.value.split('\n').length;
-    let html = '';
-    for (let i = 1; i <= Math.max(lines, 5); i++) {
-        html += (i < 10 ? '0' + i : i) + '<br>';
-    }
-    lineNumbers.innerHTML = html;
-}
-
-if (playground) {
-    playground.addEventListener('input', updateLineNumbers);
-    updateLineNumbers();
-}
-
 if (slider) {
     slider.addEventListener('input', (e) => {
         const val = e.target.value;
         sizeVal.textContent = val;
         playground.style.fontSize = val + 'px';
-        lineNumbers.style.fontSize = val + 'px';
     });
 }
 
@@ -48,10 +31,12 @@ colorButtons.forEach((btn) => {
 
 snippetButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
+        snippetButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
         const lang = btn.dataset.lang;
         if (codeSnippets[lang]) {
             playground.value = codeSnippets[lang];
-            updateLineNumbers();
         }
     });
 });
@@ -89,7 +74,6 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-// Микс милых и айтишных каомодзи для фона
 const kaomojis = [
     '(◕‿◕)', '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧', '<(^_^)>', '[0_0]',
     '{ •_• }', 'ʕ•ᴥ•ʔ', '// TODO: ♥', '0x1F4BB',

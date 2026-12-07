@@ -3,128 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIXEL TYPE // Студия пиксельной типографики</title>
-    <!-- Пиксельные шрифты с поддержкой кириллицы -->
+    <title>PIXEL_TYPE.DEV // Шрифты для кода, терминалов и UI</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <!-- Подключаем стили -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Анимированный фон (Каомодзи + Звёздочки за мышкой) -->
     <canvas id="bg-canvas"></canvas>
 
     <div class="container">
-        <!-- Шапка -->
+        <!-- Шапка в стиле системной панели -->
         <header>
-            <a href="#" class="logo">★ PIXEL_TYPE</a>
+            <a href="#" class="logo">~/PIXEL_TYPE.DEV</a>
             <nav>
-                <a href="#tester">ПЕРО</a>
-                <a href="#catalog">ШРИФТЫ</a>
-                <a href="#about">О НАС</a>
+                <a href="#tester">[SANDBOX]</a>
+                <a href="#catalog">[FONTS]</a>
+                <a href="#cli">[CLI_INSTALL]</a>
             </nav>
         </header>
 
         <!-- Главный экран (Hero) -->
         <section class="pixel-box">
             <div class="window-header">
-                <span>WELCOME.EXE</span>
+                <span>BASH — PIXEL_TYPE_SYSTEM_v2.6</span>
                 <div class="window-controls">
                     <span>_</span><span>□</span><span>X</span>
                 </div>
             </div>
             <div class="window-content">
-                <h1>ТИПОГРАФИКА ЭПОХИ 8-БИТ И ГРЁЗ</h1>
+                <div class="status-badge">● STATUS: 200 OK // UTF-8 + CYRILLIC + LIGATURES</div>
+                <h1>ПИКСЕЛЬНАЯ ТИПОГРАФИКА ДЛЯ КОДА И ИНТЕРФЕЙСОВ</h1>
                 <p class="hero-desc">
-                    Мы создаём акцидентные пиксельные шрифты, кастомный леттеринг и глифы для игр, интерфейсов и смелых брендов. Поводи мышкой по экрану, чтобы рассыпать звёзды!
+                    Проектируем моноширинные и экранные пиксельные шрифты для IDE, CLI-утилит, инди-игр и ретро-веба. Никакой путаницы между <code class="inline-code">0</code> и <code class="inline-code">O</code>, <code class="inline-code">1</code> и <code class="inline-code">l</code>.
                 </p>
-                <a href="#tester" class="pixel-btn">ПОПРОБОВАТЬ ШРИФТ ➔</a>
+                <div class="hero-actions">
+                    <a href="#tester" class="pixel-btn">ЗАПУСТИТЬ IDE-ТЕСТЕР ➔</a>
+                    <a href="#cli" class="pixel-btn secondary">NPM / CSS ПОДКЛЮЧЕНИЕ</a>
+                </div>
             </div>
         </section>
 
-        <!-- Интерактивная песочница шрифтов -->
+        <!-- Интерактивная IDE-песочница шрифтов -->
         <section id="tester" class="pixel-box">
             <div class="window-header">
-                <span>TYPE_TESTER_v1.0.BAT</span>
+                <span>IDE_SANDBOX.EXE — LIVE_PREVIEW</span>
                 <div class="window-controls">
                     <span>_</span><span>□</span><span>X</span>
                 </div>
             </div>
             <div class="window-content">
-                <h2>ИНТЕРАКТИВНЫЙ ТЕСТЕР</h2>
-                <p class="section-desc">Кликни в поле ниже и напиши любой текст, чтобы проверить кернинг и форму пикселей:</p>
+                <h2>ТЕСТЕР КОДА И ЛИГАТУР</h2>
+                <p class="section-desc">Проверь читаемость синтаксиса, скобок и символов или впиши свой фрагмент кода:</p>
                 
                 <div class="tester-controls">
-                    <label>Размер: <span id="size-val">28</span>px</label>
-                    <input type="range" id="font-size-slider" min="14" max="54" value="28">
+                    <label>Кегль: <span id="size-val">22</span>px</label>
+                    <input type="range" id="font-size-slider" min="14" max="42" value="22">
                     
-                    <label>Цвет текста:</label>
-                    <button class="color-btn" data-color="#0284c7" style="background: #0284c7;" title="Ярко-синий"></button>
-                    <button class="color-btn" data-color="#0f172a" style="background: #0f172a;" title="Глубокий тёмно-синий"></button>
+                    <label>Подсветка:</label>
+                    <button class="color-btn" data-color="#0284c7" style="background: #0284c7;" title="Синий синтаксис"></button>
+                    <button class="color-btn" data-color="#0f172a" style="background: #0f172a;" title="Тёмный терминал"></button>
                     <button class="color-btn" data-color="#ec4899" style="background: #ec4899;" title="Розовый акцент"></button>
-                    <button class="color-btn" data-color="#0d9488" style="background: #0d9488;" title="Бирюзовый"></button>
+                    <button class="color-btn" data-color="#0d9488" style="background: #0d9488;" title="Матричный бирюзовый"></button>
+
+                    <div class="snippet-btns">
+                        <button class="mini-btn" data-lang="js">JS</button>
+                        <button class="mini-btn" data-lang="py">PYTHON</button>
+                        <button class="mini-btn" data-lang="ascii">ASCII</button>
+                    </div>
                 </div>
 
-                <textarea id="type-playground" spellcheck="false">ПРИВЕТ, МИР! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
-ПИКСЕЛЬНАЯ МАГИЯ 2026</textarea>
+                <div class="editor-wrapper">
+                    <div class="line-numbers" id="line-numbers">01<br>02<br>03<br>04<br>05</div>
+                    <textarea id="type-playground" spellcheck="false">const renderMagic = (mood) => {
+  if (mood !== "bored" && 100 === 100) {
+    return "ПРИВЕТ, МИР! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧";
+  }
+};</textarea>
+                </div>
             </div>
         </section>
 
-        <!-- Каталог шрифтов -->
+        <!-- Каталог IT-гарнитур -->
         <section id="catalog" class="pixel-box">
             <div class="window-header">
-                <span>FONTS_ARCHIVE.ZIP</span>
+                <span>REPO://FONTS_RELEASE_2026</span>
                 <div class="window-controls">
                     <span>_</span><span>□</span><span>X</span>
                 </div>
             </div>
             <div class="window-content">
-                <h2>КОЛЛЕКЦИЯ ГАРНИТУР</h2>
+                <h2>ГАРНИТУРЫ ДЛЯ РАЗРАБОТЧИКОВ</h2>
                 <div class="font-grid">
                     <div class="font-card">
-                        <span class="tag">BITMAP / 8PX</span>
-                        <div class="font-sample">KAWAII SANS</div>
-                        <p>Мягкий пиксельный гротеск со скруглёнными углами для диалоговых окон и визуальных новелл.</p>
+                        <span class="tag">MONO // 8x16PX</span>
+                        <div class="font-sample">SYNTAX_8BIT</div>
+                        <p>Строгий моноширинный шрифт с поддержкой программных лигатур (<code class="inline-code">=></code>, <code class="inline-code">!==</code>, <code class="inline-code">::</code>) для VS Code и терминалов.</p>
+                        <div class="glyph-preview">0O1lI {} [] &lt;/&gt; !==</div>
                     </div>
                     <div class="font-card">
-                        <span class="tag">DISPLAY / 16PX</span>
-                        <div class="font-sample accent-text">CYBER GOTHIC</div>
-                        <p>Агрессивная антиква с острыми засечками для заголовков, обложек альбомов и постеров.</p>
+                        <span class="tag">UI / HUD // 12PX</span>
+                        <div class="font-sample accent-text">KERNEL_SANS</div>
+                        <p>Компактный пиксельный гротеск для дашбордов, системного мониторинга, ботов и игровых HUD-панелей.</p>
+                        <div class="glyph-preview">CPU: 99% | RAM: 16GB</div>
                     </div>
                     <div class="font-card">
-                        <span class="tag">MONO / 12PX</span>
-                        <div class="font-sample">VAPOR CODE</div>
-                        <p>Моноширинный шрифт с идеальной сеткой для интерфейсов, титров и ретро-терминалов.</p>
+                        <span class="tag">DISPLAY // 16PX</span>
+                        <div class="font-sample">CYBER_BYTE</div>
+                        <p>Брутальный заголовочный шрифт для хакатонов, пет-проектов, логотипов и технической документации.</p>
+                        <div class="glyph-preview">SUDO RM -RF /BOREDOM</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- О студии -->
-        <section id="about" class="pixel-box">
+        <!-- Терминал быстрой установки -->
+        <section id="cli" class="pixel-box">
             <div class="window-header">
-                <span>README.TXT</span>
+                <span>TERMINAL — QUICK_DEPLOY.SH</span>
                 <div class="window-controls">
                     <span>_</span><span>□</span><span>X</span>
                 </div>
             </div>
             <div class="window-content">
-                <h2>О МАСТЕРСКОЙ</h2>
-                <p class="section-desc">
-                    Каждый глиф отрисовывается вручную по пиксельной сетке с учётом оптической компенсации. Мы верим, что ограничение в 8 или 16 пикселей по высоте рождает самую выразительную геометрию.
-                </p>
-                <button id="order-btn" class="pixel-btn">ЗАКАЗАТЬ ШРИФТ</button>
+                <h2>БЫСТРАЯ ИНТЕГРАЦИЯ В ПРОЕКТ</h2>
+                <p class="section-desc">Подключи шрифт через пакетный менеджер или скопируй готовый CSS-импорт:</p>
+                
+                <div class="terminal-box">
+                    <div class="terminal-line"><span class="prompt">$</span> npm install @pixel-type/syntax-8bit</div>
+                    <div class="terminal-line"><span class="prompt">$</span> <span class="comment"># или подключи через CSS:</span></div>
+                    <div class="terminal-line" id="css-snippet">@import url('https://pixel-type.dev');</div>
+                </div>
+
+                <div class="cli-actions">
+                    <button id="copy-btn" class="pixel-btn">СКОПИРОВАТЬ КОД</button>
+                    <button id="order-btn" class="pixel-btn secondary">ЗАКАЗАТЬ КАСТОМНЫЙ ШРИФТ</button>
+                </div>
             </div>
         </section>
 
         <footer>
-            Сделано с любовью к пикселям (★^O^★) © 2026 PIXEL_TYPE STUDIO
+            [BUILD: PASSING] • Сделано с любовью к коду и пикселям &lt;(◕‿◕)&gt; © 2026 PIXEL_TYPE.DEV
         </footer>
     </div>
 
-    <!-- Подключаем скрипты -->
     <script src="script.js"></script>
 </body>
 </html>
